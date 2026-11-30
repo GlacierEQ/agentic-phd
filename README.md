@@ -181,11 +181,14 @@ python3.12 labs/agentic/lab_react.py
 ## Frontier Research Library and verified study tools
 
 The [research and technique library](docs/FRONTIER_RESEARCH_LIBRARY.md) curates
-**61 primary/research-grade sources across nine domains**, with method summaries,
+**75 primary/research-grade sources across nine domains**, with method summaries,
 falsifiable experiments, source-review status, and an explicit distinction
 between proposed and completed reproduction. The
 [JSON catalog](resources/research/frontier_sources.json) is the stable,
 machine-readable owner; it is not a certificate of mastery.
+
+The [applied capability guide](docs/APPLIED_AGENT_CAPABILITY.md) maps failure modes to
+source-backed procedures, a verified-writes lab, and a paired evaluation design.
 
 ```bash
 python3.12 scripts/validate_research_library.py

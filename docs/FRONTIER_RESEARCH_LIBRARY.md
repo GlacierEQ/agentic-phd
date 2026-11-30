@@ -1,6 +1,6 @@
 # GlacierEQ Agentic PhD — Frontier Research and Technique Library
 
-Updated: 2026-11-13 UTC. New source-check status labels carry the 2026-11-12 Honolulu local review date (2026-11-13 UTC). Source of truth: [machine-readable research index](../resources/research/frontier_sources.json). **61 curated links across 9 domains**; verified reading of the source is not equivalent to experimentally mastering or deploying its techniques.
+Updated 2026-11-30. The [machine-readable research index](../resources/research/frontier_sources.json) contains **75 curated links across 9 domains** with separate statuses for source review and experimental reproduction.
 
 ## Research method and evidence hierarchy
 
@@ -245,3 +245,64 @@ Applied route method: [coding-intelligence skill](../skills/code-intelligence/SK
 - **[C09] [Leslie Lamport TLA+ Specifying Systems](https://lamport.azurewebsites.net/tla/book.html)** (book; canonical URL requires live recheck).
   - **Technique:** State-transition safety/liveness modeling of concurrent and distributed behavior.
   - **Experiment:** Model a claim/commit/receipt automation and check retries under crash and lost acknowledgements.
+
+## Applied agent capability — 2026-11-30
+
+The [applied capability guide](APPLIED_AGENT_CAPABILITY.md) maps observed failures to procedures and includes an executable lab for verified writes. These source-specific trials are proposals. The local lab demonstrates a related mechanism with a fixed mock connector.
+
+- **[A11] [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)** (engineering, checked 2026-11-30).
+  - **Technique.** Initialize the environment once, then carry forward a verified feature list, versioned progress notes, and a runnable state across fresh agent sessions.
+  - **Source evidence.** Anthropic describes premature completion and broken handoffs in its coding setup, then shows how Git history, progress files, and end-to-end verification improve continuity. This is an engineering case study with task- and model-specific evidence.
+  - **Trial.** Interrupt a sandbox build after a verified milestone and again during an incomplete change. Resume from either the transcript summary or a source-linked checkpoint. Grade skipped requirements, repeated work, and final acceptance tests.
+- **[A12] [Meta-Harness: End-to-End Optimization of Model Harnesses](https://arxiv.org/abs/2603.28052)** (paper, checked 2026-11-30).
+  - **Technique.** Make the harness executable and versioned. Let design iterations inspect prior candidate code, full trajectories, costs, and outcome scores, with a separate holdout for evaluation.
+  - **Source evidence.** The authors report gains on classification and agent benchmarks under their search pipeline. The added search and evaluation budget is part of the result and must be included in a cost comparison.
+  - **Trial.** Change one retrieval or tool-response rule at a time. Hold the acting model, budget, fixtures, and grader fixed. Use development traces for selection, then record paired outcomes and cost on frozen holdout tasks.
+- **[M07] [Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?](https://arxiv.org/abs/2602.11988v3)** (paper, checked 2026-11-30).
+  - **Technique.** Measure the value of repository-wide technical context using real issue resolution and observed tool behavior under matched coding-agent configurations.
+  - **Source evidence.** The studied context files did not generally improve issue resolution, while inference cost rose by more than 20% on average. This result concerns the evaluated technical guidance and tasks.
+  - **Trial.** Keep applicable repository instructions fixed. Compare a failure-specific reference card with a generic technical appendix on the same tasks. Record issue resolution, instruction fidelity, file reads, and token cost.
+- **[T10] [Making retries safe with idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)** (engineering, checked 2026-11-30).
+  - **Technique.** Use a caller-generated request identifier tied to the original intent. Store it atomically with the effect, reject parameter mismatches, and reconcile ambiguous writes against the authoritative target.
+  - **Source evidence.** AWS explains why equivalent requests can represent distinct intents and why a lost acknowledgment does not establish failure. The protocol assumes provider-side token support and is bounded by its retention and scope guarantees.
+  - **Trial.** Inject timeouts before and after a sandbox write commits. Verify the intended object's identity and contents, exactly one effect per key, and rejection when the same key is reused with a different payload.
+- **[T11] [What is Durable Execution?](https://docs.temporal.io/durable-execution)** (documentation, checked 2026-11-30).
+  - **Technique.** Rebuild workflow state by replaying persisted event history. Keep nondeterministic external I/O in activities and handle ambiguous activity results with provider-level effect verification.
+  - **Source evidence.** Temporal documents recorded completed activities and workflow replay after worker death. Activity attempts in progress can be retried, so durable orchestration still needs idempotent side effects or reconciliation.
+  - **Trial.** Stop a worker after the provider has applied an effect but before activity completion is recorded. Resume the workflow from history and verify the provider state, duplicate count, and correct next step.
+- **[E12] [SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks](https://arxiv.org/abs/2602.12670v4)** (paper, checked 2026-11-30).
+  - **Technique.** Compare focused, curated procedural material with the same agent harness and task without that material. Use deterministic outcome graders and report the lift by configuration.
+  - **Source evidence.** In v4, 18 model-harness configurations on 87 tasks averaged 33.9% without curated skills and 50.5% with them. Gains varied across configurations. The aggregate is specific to this benchmark and curated skill set.
+  - **Trial.** Evaluate identical models and budgets on fresh tasks with and without one compact, source-backed skill. Record paired outcome checks, instruction fidelity, repeated-run reliability, and additional token cost.
+- **[E13] [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)** (engineering, checked 2026-11-30).
+  - **Technique.** Grade the environment outcome independently of the transcript. Use repeat trials to distinguish finding an answer from consistently completing the task.
+  - **Source evidence.** The guide separates deterministic graders, calibrated judgment, and environment-state verification. It also distinguishes capability evals from regressions and the at-least-one versus all-trials success metrics.
+  - **Trial.** Add a convincing success transcript paired with an unchanged destination and a valid alternative trajectory ending in the right state. Require the grader to reject the former and accept the latter before comparing all-trials success.
+- **[E14] [ToolSandbox: A Stateful, Conversational, Interactive Evaluation Benchmark for LLM Tool Use Capabilities](https://machinelearning.apple.com/research/toolsandbox-stateful-conversational-llm-benchmark)** (paper, checked 2026-11-30).
+  - **Technique.** Model implicit dependencies between tools with required state milestones and partial ordering. Permit alternative valid trajectories through a stateful conversation.
+  - **Source evidence.** ToolSandbox combines a user simulator with stateful tools and intermediate and final checks. Its simulated APIs make recovery tests reproducible, while real connector behavior remains a separate test surface.
+  - **Trial.** Start a mock connector with stale metadata and a disabled prerequisite. Accept two valid tool orders that respect required dependencies and reject a trace with final success text but the wrong record.
+- **[E15] [OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments](https://arxiv.org/abs/2404.07972)** (paper, checked 2026-11-30).
+  - **Technique.** Start each computer-use task from a pinned application state and score the resulting files, settings, or application state with an executable independent verifier.
+  - **Source evidence.** The original OSWorld benchmark has 369 tasks with initial state configurations and per-task evaluators. Results depend on the app versions, environment, action interface, and scoring rules.
+  - **Trial.** Run a sandbox task that saves a transformed document. Check destination, file contents, and preserved input independently of screenshots. Include a plausible wrong-path save as a known-bad case.
+- **[E16] [SWE-Bench Pro V2: A Cleaner, Harder-to-Game Coding Benchmark](https://arxiv.org/abs/2610.24206v2)** (paper, checked 2026-11-30).
+  - **Technique.** Validate problem descriptions with independent reimplementations and grade submitted patches against pinned, clean containers to isolate changes from evaluation state.
+  - **Source evidence.** The authors revised or retired 480 of 731 tasks and released 642 in the V2 split. Public results already approach saturation for some systems, so clean patch verification transfers better than the leaderboard.
+  - **Trial.** Require the reference patch to pass and the empty patch to fail. Apply each submitted patch alone to the clean base and run independent target and regression tests with the runner image recorded.
+- **[E17] [Benchmarks as Software: Terminal-Bench and the Case for Continuous Benchmarks](https://arxiv.org/abs/2611.08417)** (paper, checked 2026-11-30).
+  - **Technique.** Version the task, fixtures, verifier, and execution budget as software. Use historical traces and known-good alternative solutions to detect oracle drift and invalid assumptions.
+  - **Source evidence.** The authors report issues in roughly 30% of Terminal-Bench 2.0 tasks and an accuracy change exceeding ten percentage points after the benchmark repairs. That change is about the measurement environment.
+  - **Trial.** After updating a verifier or resource budget, regrade unchanged historical submissions plus valid variants and known-bad outputs. Account for each score shift before comparing agent versions.
+- **[C10] [SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering](https://arxiv.org/abs/2405.15793)** (paper, checked 2026-11-30).
+  - **Technique.** Give coding agents summarized search, bounded source views, and syntax-checked edits. Compare each interface intervention under the same model and budget.
+  - **Source evidence.** The paper reports gains from purpose-built repository navigation and editing tools, including ablations isolating several interface features. Those gains depend on the model, interface, and benchmark.
+  - **Trial.** Replay the same repository tasks with shell-only access and a structured search and edit interface. Measure accepted patches, invalid edit attempts, model tokens, and elapsed time.
+- **[C11] [Agentless: Demystifying LLM-based Software Engineering Agents](https://arxiv.org/abs/2407.01489)** (paper, checked 2026-11-30).
+  - **Technique.** Use an explicit file-to-symbol localization pass, constrained patch generation, and independent patch validation as a reproducible baseline for a more adaptive coding agent.
+  - **Source evidence.** The authors report 96 fixes on SWE-bench Lite and identify ambiguities in benchmark issues. The fixed workflow is a comparison point whose fit may vary between localized and cross-module tasks.
+  - **Trial.** Compare staged localization and repair with an adaptive loop on the same bug set. Report correct fixes, preserved regressions, and cost separately for local and cross-module bugs.
+- **[C12] [Is Your Code Generated by ChatGPT Really Correct? Rigorous Evaluation of Large Language Models for Code Generation](https://arxiv.org/abs/2305.01210)** (paper, checked 2026-11-30).
+  - **Technique.** Augment sparse code tests with boundary inputs and mutation-based generation. Score correctness against a validated oracle and preserve semantically equivalent valid implementations.
+  - **Source evidence.** EvalPlus expanded HumanEval's test inputs about 80-fold and exposed previously missed incorrect implementations and ranking changes. These are function-level results and inform the design of patch tests.
+  - **Trial.** Retain hidden boundary and metamorphic tests for a coding task. Require acceptance of two correct variants and rejection of ordinary broken variants that pass the original examples.

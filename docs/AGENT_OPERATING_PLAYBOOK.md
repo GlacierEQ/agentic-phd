@@ -65,6 +65,8 @@ These are **research-backed operating methods and executable acceptance tests**,
 
 For each case record **baseline / variant / source version / expected provider state / observed state / repeated-run result / regression and cost / evidence link**. Keep `not_run`, `failed`, `passed_local`, `passed_native`, and `deployed_verified` distinct. Do not promote a method merely because a source was checked or a source-file test passed.
 
+The [applied capability procedures](APPLIED_AGENT_CAPABILITY.md) map these cases to source-backed actions. For case C03, run the [verified writes lab](../labs/agentic/lab_verified_actions.py) to compare acknowledgement-only retries with destination readback and a stable request key. Use the same independent state checks when evaluating a real connector.
+
 ## Growing capability without shrinking the mission
 
 When aiming to improve an agent or system, establish a meaningful baseline, investigate broadly, and test changes against both local tasks and the wider objective. Measure task quality, recovery, regressions, intent fidelity, latency, cost, and new capabilities. Use held-out tasks and uncertainty estimates when feasible. Preserve prior strengths, unexpected benefits, and plausible directions; retire controls or complexity when they obstruct the purpose more than they help.

@@ -1,6 +1,6 @@
 {
   "schema": "glaciereq.agentic-phd.research-library.v1",
-  "as_of_utc": "2026-11-15",
+  "as_of_utc": "2026-11-30",
   "owner": "GlacierEQ/agentic-phd",
   "purpose": "Research-grade source index and reproducible implementation agenda; the catalog does not assert mastery or reproduced paper results.",
   "provenance_rule": "A source can be read or linked without proof the corresponding method has been implemented. Never promote a proposed lab to passed without runner and outcome evidence.",
@@ -171,6 +171,28 @@
       "implementation_status": "proposed_lab_not_run"
     },
     {
+      "id": "A11",
+      "area": "Agent architectures",
+      "title": "Effective harnesses for long-running agents",
+      "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+      "type": "engineering",
+      "technique": "Initialize the environment once, then carry forward a verified feature list, versioned progress notes, and a runnable state across fresh agent sessions.",
+      "experiment": "Interrupt a sandbox build after a verified milestone and again during an incomplete change. Resume from either the transcript summary or a source-linked checkpoint. Grade skipped requirements, repeated work, and final acceptance tests.",
+      "review_status": "public_source_checked_2026-11-30",
+      "implementation_status": "proposed_lab_not_run"
+    },
+    {
+      "id": "A12",
+      "area": "Agent architectures",
+      "title": "Meta-Harness: End-to-End Optimization of Model Harnesses",
+      "url": "https://arxiv.org/abs/2603.28052",
+      "type": "paper",
+      "technique": "Make the harness executable and versioned. Let design iterations inspect prior candidate code, full trajectories, costs, and outcome scores, with a separate holdout for evaluation.",
+      "experiment": "Change one retrieval or tool-response rule at a time. Hold the acting model, budget, fixtures, and grader fixed. Use development traces for selection, then record paired outcomes and cost on frozen holdout tasks.",
+      "review_status": "public_source_checked_2026-11-30",
+      "implementation_status": "proposed_lab_not_run"
+    },
+    {
       "id": "M01",
       "area": "Memory and context",
       "title": "MemGPT",
@@ -234,6 +256,17 @@
       "technique": "Parametric generation plus external knowledge",
       "experiment": "Measure grounded citation accuracy and answer abstention",
       "review_status": "canonical_url_requires_live_recheck",
+      "implementation_status": "proposed_lab_not_run"
+    },
+    {
+      "id": "M07",
+      "area": "Memory and context",
+      "title": "Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?",
+      "url": "https://arxiv.org/abs/2602.11988v3",
+      "type": "paper",
+      "technique": "Measure the value of repository-wide technical context using real issue resolution and observed tool behavior under matched coding-agent configurations.",
+      "experiment": "Keep applicable repository instructions fixed. Compare a failure-specific reference card with a generic technical appendix on the same tasks. Record issue resolution, instruction fidelity, file reads, and token cost.",
+      "review_status": "public_source_checked_2026-11-30",
       "implementation_status": "proposed_lab_not_run"
     },
     {
@@ -333,6 +366,28 @@
       "technique": "Version prompts with typed inputs, representative fixtures and eval-gated rollout",
       "experiment": "Ablate a versioned instruction change on held-out tasks; compare intent fidelity, regressions and measured tool outcomes",
       "review_status": "public_source_checked_2026-11-12",
+      "implementation_status": "proposed_lab_not_run"
+    },
+    {
+      "id": "T10",
+      "area": "Tools and runtime",
+      "title": "Making retries safe with idempotent APIs",
+      "url": "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
+      "type": "engineering",
+      "technique": "Use a caller-generated request identifier tied to the original intent. Store it atomically with the effect, reject parameter mismatches, and reconcile ambiguous writes against the authoritative target.",
+      "experiment": "Inject timeouts before and after a sandbox write commits. Verify the intended object's identity and contents, exactly one effect per key, and rejection when the same key is reused with a different payload.",
+      "review_status": "public_source_checked_2026-11-30",
+      "implementation_status": "proposed_lab_not_run"
+    },
+    {
+      "id": "T11",
+      "area": "Tools and runtime",
+      "title": "What is Durable Execution?",
+      "url": "https://docs.temporal.io/durable-execution",
+      "type": "documentation",
+      "technique": "Rebuild workflow state by replaying persisted event history. Keep nondeterministic external I/O in activities and handle ambiguous activity results with provider-level effect verification.",
+      "experiment": "Stop a worker after the provider has applied an effect but before activity completion is recorded. Resume the workflow from history and verify the provider state, duplicate count, and correct next step.",
+      "review_status": "public_source_checked_2026-11-30",
       "implementation_status": "proposed_lab_not_run"
     },
     {
@@ -454,6 +509,72 @@
       "technique": "Measure agent completion probability across task durations instead of extrapolating from simple demos",
       "experiment": "Use expert-timed held-out tasks to compare success at multiple horizons with confidence intervals and explicit task-mix limits",
       "review_status": "public_source_checked_2026-11-12",
+      "implementation_status": "proposed_lab_not_run"
+    },
+    {
+      "id": "E12",
+      "area": "Evaluation",
+      "title": "SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks",
+      "url": "https://arxiv.org/abs/2602.12670v4",
+      "type": "paper",
+      "technique": "Compare focused, curated procedural material with the same agent harness and task without that material. Use deterministic outcome graders and report the lift by configuration.",
+      "experiment": "Evaluate identical models and budgets on fresh tasks with and without one compact, source-backed skill. Record paired outcome checks, instruction fidelity, repeated-run reliability, and additional token cost.",
+      "review_status": "public_source_checked_2026-11-30",
+      "implementation_status": "proposed_lab_not_run"
+    },
+    {
+      "id": "E13",
+      "area": "Evaluation",
+      "title": "Demystifying evals for AI agents",
+      "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "type": "engineering",
+      "technique": "Grade the environment outcome independently of the transcript. Use repeat trials to distinguish finding an answer from consistently completing the task.",
+      "experiment": "Add a convincing success transcript paired with an unchanged destination and a valid alternative trajectory ending in the right state. Require the grader to reject the former and accept the latter before comparing all-trials success.",
+      "review_status": "public_source_checked_2026-11-30",
+      "implementation_status": "proposed_lab_not_run"
+    },
+    {
+      "id": "E14",
+      "area": "Evaluation",
+      "title": "ToolSandbox: A Stateful, Conversational, Interactive Evaluation Benchmark for LLM Tool Use Capabilities",
+      "url": "https://machinelearning.apple.com/research/toolsandbox-stateful-conversational-llm-benchmark",
+      "type": "paper",
+      "technique": "Model implicit dependencies between tools with required state milestones and partial ordering. Permit alternative valid trajectories through a stateful conversation.",
+      "experiment": "Start a mock connector with stale metadata and a disabled prerequisite. Accept two valid tool orders that respect required dependencies and reject a trace with final success text but the wrong record.",
+      "review_status": "public_source_checked_2026-11-30",
+      "implementation_status": "proposed_lab_not_run"
+    },
+    {
+      "id": "E15",
+      "area": "Evaluation",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "url": "https://arxiv.org/abs/2404.07972",
+      "type": "paper",
+      "technique": "Start each computer-use task from a pinned application state and score the resulting files, settings, or application state with an executable independent verifier.",
+      "experiment": "Run a sandbox task that saves a transformed document. Check destination, file contents, and preserved input independently of screenshots. Include a plausible wrong-path save as a known-bad case.",
+      "review_status": "public_source_checked_2026-11-30",
+      "implementation_status": "proposed_lab_not_run"
+    },
+    {
+      "id": "E16",
+      "area": "Evaluation",
+      "title": "SWE-Bench Pro V2: A Cleaner, Harder-to-Game Coding Benchmark",
+      "url": "https://arxiv.org/abs/2610.24206v2",
+      "type": "paper",
+      "technique": "Validate problem descriptions with independent reimplementations and grade submitted patches against pinned, clean containers to isolate changes from evaluation state.",
+      "experiment": "Require the reference patch to pass and the empty patch to fail. Apply each submitted patch alone to the clean base and run independent target and regression tests with the runner image recorded.",
+      "review_status": "public_source_checked_2026-11-30",
+      "implementation_status": "proposed_lab_not_run"
+    },
+    {
+      "id": "E17",
+      "area": "Evaluation",
+      "title": "Benchmarks as Software: Terminal-Bench and the Case for Continuous Benchmarks",
+      "url": "https://arxiv.org/abs/2611.08417",
+      "type": "paper",
+      "technique": "Version the task, fixtures, verifier, and execution budget as software. Use historical traces and known-good alternative solutions to detect oracle drift and invalid assumptions.",
+      "experiment": "After updating a verifier or resource budget, regrade unchanged historical submissions plus valid variants and known-bad outputs. Account for each score shift before comparing agent versions.",
+      "review_status": "public_source_checked_2026-11-30",
       "implementation_status": "proposed_lab_not_run"
     },
     {
@@ -674,6 +795,39 @@
       "technique": "State-transition safety/liveness modeling of concurrent and distributed behavior",
       "experiment": "Model a claim/commit/receipt automation and check retries under crash and lost acknowledgements",
       "review_status": "canonical_url_requires_live_recheck",
+      "implementation_status": "proposed_lab_not_run"
+    },
+    {
+      "id": "C10",
+      "area": "Software engineering intelligence",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "url": "https://arxiv.org/abs/2405.15793",
+      "type": "paper",
+      "technique": "Give coding agents summarized search, bounded source views, and syntax-checked edits. Compare each interface intervention under the same model and budget.",
+      "experiment": "Replay the same repository tasks with shell-only access and a structured search and edit interface. Measure accepted patches, invalid edit attempts, model tokens, and elapsed time.",
+      "review_status": "public_source_checked_2026-11-30",
+      "implementation_status": "proposed_lab_not_run"
+    },
+    {
+      "id": "C11",
+      "area": "Software engineering intelligence",
+      "title": "Agentless: Demystifying LLM-based Software Engineering Agents",
+      "url": "https://arxiv.org/abs/2407.01489",
+      "type": "paper",
+      "technique": "Use an explicit file-to-symbol localization pass, constrained patch generation, and independent patch validation as a reproducible baseline for a more adaptive coding agent.",
+      "experiment": "Compare staged localization and repair with an adaptive loop on the same bug set. Report correct fixes, preserved regressions, and cost separately for local and cross-module bugs.",
+      "review_status": "public_source_checked_2026-11-30",
+      "implementation_status": "proposed_lab_not_run"
+    },
+    {
+      "id": "C12",
+      "area": "Software engineering intelligence",
+      "title": "Is Your Code Generated by ChatGPT Really Correct? Rigorous Evaluation of Large Language Models for Code Generation",
+      "url": "https://arxiv.org/abs/2305.01210",
+      "type": "paper",
+      "technique": "Augment sparse code tests with boundary inputs and mutation-based generation. Score correctness against a validated oracle and preserve semantically equivalent valid implementations.",
+      "experiment": "Retain hidden boundary and metamorphic tests for a coding task. Require acceptance of two correct variants and rejection of ordinary broken variants that pass the original examples.",
+      "review_status": "public_source_checked_2026-11-30",
       "implementation_status": "proposed_lab_not_run"
     }
   ]
