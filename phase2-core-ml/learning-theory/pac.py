@@ -26,6 +26,8 @@ def can_shatter_thresholds(points: Sequence[float]) -> bool:
     """Return True iff 1D positive-ray thresholds {1[x >= t]} shatter the given points."""
     pts = sorted(float(x) for x in points)
     n = len(pts)
+    if n == 0:
+        return True
     if len(set(pts)) != n:
         return False
     cuts = [pts[0] - 1.0] + [0.5 * (pts[i] + pts[i + 1]) for i in range(n - 1)] + [pts[-1] + 1.0]
@@ -37,6 +39,8 @@ def can_shatter_intervals(points: Sequence[float]) -> bool:
     """Return True iff 1D closed intervals {1[a <= x <= b]} shatter the given points."""
     pts = sorted(float(x) for x in points)
     n = len(pts)
+    if n == 0:
+        return True
     if len(set(pts)) != n:
         return False
     cuts = [pts[0] - 1.0] + [0.5 * (pts[i] + pts[i + 1]) for i in range(n - 1)] + [pts[-1] + 1.0]

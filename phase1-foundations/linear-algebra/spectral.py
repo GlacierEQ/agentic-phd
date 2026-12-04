@@ -154,15 +154,28 @@ def svd(a: Sequence[Sequence[float]], tol: float = 1e-12) -> tuple[Matrix, list[
     k = min(m, n)
     at = _transpose(mat)
     ata = _matmul(at, mat)
-    evals, v_mat = jacobi_symmetric_eigen(ata, tol=tol)
+    _evals, v_mat = jacobi_symmetric_eigen(ata, tol=tol)
 
-    s_vals = [math.sqrt(max(0.0, ev)) for ev in evals[:k]]
     v_cols = [[v_mat[row][col] for row in range(n)] for col in range(k)]
+    av_cols = [_matvec(mat, vc) for vc in v_cols]
+    s_vals = [math.sqrt(sum(x * x for x in av)) for av in av_cols]
+    max_s = max(s_vals) if s_vals else 0.0
+    cutoff = max(tol, 1e-11 * max_s)
+
     u_cols: list[list[float]] = []
     for idx in range(k):
-        if s_vals[idx] > tol:
-            av = _matvec(mat, v_cols[idx])
-            u_cols.append([x / s_vals[idx] for x in av])
+        if s_vals[idx] > cutoff:
+            vec = [x / s_vals[idx] for x in av_cols[idx]]
+            for prev in u_cols:
+                proj = sum(vec[r] * prev[r] for r in range(m))
+                vec = [vec[r] - proj * prev[r] for r in range(m)]
+            v_norm = math.sqrt(sum(x * x for x in vec))
+            if v_norm > 1e-10:
+                u_cols.append([x / v_norm for x in vec])
+            else:
+                s_vals[idx] = 0.0
+        else:
+            s_vals[idx] = 0.0
     if len(u_cols) < k:
         u_cols = _orthonormal_complete(u_cols, m)[:k]
 

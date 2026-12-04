@@ -32,6 +32,10 @@ class CausalDAG:
 
     def is_d_separated(self, source: str, target: str, conditioning: set[str]) -> bool:
         """Return True iff source _||_ target | conditioning via Bayes-Ball reachability."""
+        if source in conditioning or target in conditioning:
+            return True
+        if source == target:
+            return False
         anc = self._ancestors_of(conditioning)
         visited: set[tuple[str, str]] = set()
         queue: deque[tuple[str, str]] = deque([(source, "up"), (source, "down")])

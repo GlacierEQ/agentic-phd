@@ -110,6 +110,15 @@ class Phase1FoundationsTests(unittest.TestCase):
         self.assertAlmostEqual(spec.spectral_norm_approx([[0.0, 0.0], [0.0, 0.0]]), 0.0, places=12)
         self.assertEqual(spec.matrix_rank([[1e-12, 1.0], [1.0, 1.0]]), 2)
 
+        rank1 = [[1.1, 2.2, 3.3], [2.2, 4.4, 6.6], [3.3, 6.6, 9.9]]
+        u_r1, s_r1, vt_r1 = spec.svd(rank1)
+        for i in range(3):
+            for j in range(3):
+                dot = sum(u_r1[r][i] * u_r1[r][j] for r in range(3))
+                self.assertAlmostEqual(dot, 1.0 if i == j else 0.0, places=9)
+                rec = sum(u_r1[i][k] * s_r1[k] * vt_r1[k][j] for k in range(3))
+                self.assertAlmostEqual(rec, rank1[i][j], places=8)
+
     def test_optimization_bfgs_cg_and_real_augmented_lagrangian(self) -> None:
         opt = _load("phase1-foundations/optimization/gradient_methods.py")
 

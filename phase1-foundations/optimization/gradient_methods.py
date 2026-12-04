@@ -29,7 +29,7 @@ def _armijo_line_search(
 ) -> float:
     slope = _dot(g, direction)
     if slope >= 0.0:
-        return 1e-4
+        return 0.0
     alpha = 1.0
     for _ in range(max_backtracks):
         x_next = [x[i] + alpha * direction[i] for i in range(len(x))]

@@ -54,6 +54,9 @@ class Phase2CoreMLTests(unittest.TestCase):
         dag = causal.CausalDAG({"Z": ["X", "Y"], "X": ["M"], "M": ["Y"], "Y": []})
         self.assertTrue(dag.is_d_separated("X", "Y", {"Z", "M"}))
         self.assertFalse(dag.is_d_separated("X", "Y", set()))
+        self.assertTrue(dag.is_d_separated("X", "Y", {"Y"}))
+        self.assertTrue(dag.is_d_separated("Y", "X", {"Y"}))
+        self.assertFalse(dag.is_d_separated("X", "X", set()))
 
     def test_neural_tangent_analytical_matches_empirical_wide_mlp_and_double_descent(self) -> None:
         ntk = _load("phase2-core-ml/deep-learning/neural_tangent.py")
@@ -97,6 +100,8 @@ class Phase2CoreMLTests(unittest.TestCase):
     def test_pac_shattering_vc_dim_sauer_shelah_and_rademacher(self) -> None:
         pac = _load("phase2-core-ml/learning-theory/pac.py")
 
+        self.assertTrue(pac.can_shatter_thresholds([]))
+        self.assertTrue(pac.can_shatter_intervals([]))
         self.assertTrue(pac.can_shatter_thresholds([1.0]))
         self.assertFalse(pac.can_shatter_thresholds([1.0, 2.0]))
         self.assertTrue(pac.can_shatter_intervals([1.0, 2.0]))
