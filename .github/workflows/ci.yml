@@ -1,0 +1,63 @@
+name: Science & Core ML CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install verification tools
+        run: python -m pip install --upgrade pip pytest ruff mypy
+      - name: Lint upgraded science and ML modules
+        run: |
+          ruff check \
+            phase1-foundations/probability/concentration.py \
+            phase1-foundations/information-theory/entropy.py \
+            phase1-foundations/linear-algebra/spectral.py \
+            phase1-foundations/optimization/gradient_methods.py \
+            phase1-foundations/complexity-theory/complexity.py \
+            phase2-core-ml/causal-inference/do_calculus.py \
+            phase2-core-ml/deep-learning/neural_tangent.py \
+            phase2-core-ml/graphical-models/variational.py \
+            phase2-core-ml/learning-theory/pac.py \
+            phase2-core-ml/reinforcement-learning/q_learning.py \
+            tests/test_phase1_foundations.py \
+            tests/test_phase2_core_ml.py
+      - name: Strict type check upgraded science and ML modules
+        run: |
+          mypy --strict \
+            phase1-foundations/probability/concentration.py \
+            phase1-foundations/information-theory/entropy.py \
+            phase1-foundations/linear-algebra/spectral.py \
+            phase1-foundations/optimization/gradient_methods.py \
+            phase1-foundations/complexity-theory/complexity.py \
+            phase2-core-ml/causal-inference/do_calculus.py \
+            phase2-core-ml/deep-learning/neural_tangent.py \
+            phase2-core-ml/graphical-models/variational.py \
+            phase2-core-ml/learning-theory/pac.py \
+            phase2-core-ml/reinforcement-learning/q_learning.py
+      - name: Run full pytest suite and labs
+        run: |
+          pytest -v
+          python labs/foundations/lab_concentration.py
+          python labs/foundations/lab_spectral.py
+          python labs/core-ml/lab_pac.py
+          python labs/core-ml/lab_rl.py

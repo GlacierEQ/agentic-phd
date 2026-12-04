@@ -14,6 +14,9 @@ on:
       - scripts/validate_research_library.py
       - tests/test_research_library.py
       - tests/test_frontier_tracker.py
+      - phase1-foundations/**
+      - phase2-core-ml/**
+      - labs/**
       - phase4-research/literature/tracker.py
       - .github/workflows/research-library-verification.yml
   pull_request:
@@ -43,7 +46,7 @@ jobs:
           python scripts/code_intelligence_router.py select agent_evaluation > /dev/null
       - name: Compile project and run entire test suite
         run: |
-          python -m compileall -q phase1-foundations phase2-core-ml phase3-agentic-ai phase4-research phase5-agentic-upgrade labs scripts tests
+          python -m compileall -q phase1-foundations phase2-core-ml phase3-agentic-ai phase4-research phase5_agentic_upgrade labs scripts tests
           python -m unittest discover -s tests -p 'test_*.py' -v
       - name: Native GitHub source readback
         run: |
