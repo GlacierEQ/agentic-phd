@@ -3,7 +3,7 @@ LLM Foundations — Transformers, Attention, Scaling Laws
 Doctorate-level AI curriculum — Agentic PhD
 """
 import math
-from typing import List
+from typing import List, Tuple
 
 
 def softmax(scores: List[float]) -> List[float]:

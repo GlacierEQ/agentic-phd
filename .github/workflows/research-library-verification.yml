@@ -16,8 +16,11 @@ on:
       - tests/test_frontier_tracker.py
       - phase1-foundations/**
       - phase2-core-ml/**
+      - phase3-agentic-ai/**
+      - phase4-research/**
+      - phase5_agentic_upgrade/**
       - labs/**
-      - phase4-research/literature/tracker.py
+      - tests/**
       - .github/workflows/research-library-verification.yml
   pull_request:
   workflow_dispatch:
@@ -48,6 +51,7 @@ jobs:
         run: |
           python -m compileall -q phase1-foundations phase2-core-ml phase3-agentic-ai phase4-research phase5_agentic_upgrade labs scripts tests
           python -m unittest discover -s tests -p 'test_*.py' -v
+          python -m unittest discover -s phase5_agentic_upgrade/tower_integration/tests -p 'test_*.py' -v
       - name: Native GitHub source readback
         run: |
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
