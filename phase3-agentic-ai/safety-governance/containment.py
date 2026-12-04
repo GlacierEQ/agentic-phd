@@ -58,5 +58,6 @@ if __name__ == "__main__":
     print(f"Robustness: {adversarial_robustness('hello world', 'hello word'):.4f}")
     cc = constitutional_check("I will help you safely", ["be helpful", "be harmless"])
     print(f"Constitutional check: {cc}")
-    print(f"Sandbox escape risk: {sandbox_escape_risk('os.system(\"rm -rf /\")'):.2f}")
+    sample_cmd = 'os.system("rm -rf /")'
+    print(f"Sandbox escape risk: {sandbox_escape_risk(sample_cmd):.2f}")
     print("✓ Safety & Governance module complete.")
