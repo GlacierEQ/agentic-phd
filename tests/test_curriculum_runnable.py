@@ -9,9 +9,11 @@ import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
-# Hardware-specific Apple Silicon modules require mlx/coremltools/torch/numpy.
+# Hardware-specific Apple Silicon modules require mlx/coremltools/torch/numpy;
+# tower_integration requires an external sibling checkout of tower-of-babel.
 OPTIONAL_HARDWARE_SUBPATHS = {
     "phase3-agentic-ai/apple-silicon-ml",
+    "phase5_agentic_upgrade/tower_integration",
 }
 
 

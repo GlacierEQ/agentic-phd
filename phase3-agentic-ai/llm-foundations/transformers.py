@@ -3,10 +3,9 @@ LLM Foundations — Transformers, Attention, Scaling Laws
 Doctorate-level AI curriculum — Agentic PhD
 """
 import math
-from typing import List, Tuple
 
 
-def softmax(scores: List[float]) -> List[float]:
+def softmax(scores: list[float]) -> list[float]:
     exps = [math.exp(s - max(scores)) for s in scores]
     total = sum(exps)
     return [e / total for e in exps]
@@ -25,7 +24,7 @@ def scaled_dot_product_attention(Q, K, V):
     return result
 
 
-def positional_encoding(pos: int, d_model: int) -> List[float]:
+def positional_encoding(pos: int, d_model: int) -> list[float]:
     """Sinusoidal positional encoding."""
     pe = []
     for i in range(d_model):
@@ -48,7 +47,7 @@ def kv_cache_memory(seq_len: int, n_layers: int, d_model: int, n_heads: int, byt
     return 2 * n_layers * seq_len * n_heads * head_dim * bytes_per
 
 
-def rope_encoding(pos: int, dim: int, base: float = 10000.0) -> Tuple:
+def rope_encoding(pos: int, dim: int, base: float = 10000.0) -> tuple:
     """Rotary Position Embedding angles."""
     import math
     angles = []
